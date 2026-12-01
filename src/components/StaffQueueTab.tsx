@@ -354,6 +354,30 @@ export default function StaffQueueTab({
         </div>
       </div>
 
+      {/* Simple 1-Line Role Guide */}
+      <div className="bg-indigo-50/80 border border-indigo-200/80 rounded-2xl px-4 py-2.5 flex items-center gap-2.5 text-xs text-indigo-950">
+        <span className="text-base shrink-0">💡</span>
+        <p className="font-medium">
+          {isCameraman ? (
+            <>
+              <strong>Your Step:</strong> Shoot mudinja odane green <strong>&quot;Shoot &amp; Raw Done&quot;</strong> button click pannunga — Rahul-ku automatic-aa poirum.
+            </>
+          ) : isEditor ? (
+            <>
+              <strong>Your Step:</strong> Footage location paathu edit pannunga. Mudinja odane <strong>&quot;Submit Final Cut&quot;</strong> click panni link podunga.
+            </>
+          ) : isPublisher ? (
+            <>
+              <strong>Your Step:</strong> Client approve pannina videos-a Instagram/YouTube-la post pannitu <strong>&quot;Mark Live&quot;</strong> click pannunga.
+            </>
+          ) : (
+            <>
+              <strong>Your Step:</strong> Pudhu video task add panna <strong>&quot;New Video / Script&quot;</strong> click pannunga; cut ready aana <strong>&quot;Review &amp; Approvals&quot;</strong>-la approve pannunga.
+            </>
+          )}
+        </p>
+      </div>
+
       {/* 3-Team Brand Filter Tabs in Staff Queue */}
       <div className="flex items-center gap-1.5 overflow-x-auto bg-white p-2 rounded-2xl border border-slate-200 shadow-2xs">
         <button

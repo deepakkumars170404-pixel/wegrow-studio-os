@@ -178,7 +178,7 @@ export default function PortalApp() {
     icon: React.ReactNode;
     badge?: number;
   }[] = [
-    ...(canManageOps
+    ...(user.role === "owner" || user.role === "admin" || user.role === "manager"
       ? [
           {
             key: "videos" as const,
@@ -191,11 +191,15 @@ export default function PortalApp() {
             icon: <CheckCircle2 className="w-4 h-4" />,
             badge: pendingReviewsCount > 0 ? pendingReviewsCount : undefined,
           },
-          {
-            key: "analytics" as const,
-            label: "Performance & Velocity",
-            icon: <TrendingUp className="w-4 h-4" />,
-          },
+          ...(user.role === "owner"
+            ? [
+                {
+                  key: "analytics" as const,
+                  label: "Performance & Velocity",
+                  icon: <TrendingUp className="w-4 h-4" />,
+                },
+              ]
+            : []),
         ]
       : [
           {
@@ -217,9 +221,7 @@ export default function PortalApp() {
                 : "My Scripts & Content",
             icon: <ListTodo className="w-4 h-4" />,
           },
-          ...(user.role === "content_writer" ||
-          user.role === "ai_content_creator" ||
-          user.email.toLowerCase().includes("rajkumar") ||
+          ...(user.email.toLowerCase().includes("rajkumar") ||
           user.email.toLowerCase().includes("gopinath")
             ? [
                 {
@@ -231,16 +233,28 @@ export default function PortalApp() {
               ]
             : []),
         ]),
-    {
-      key: "clients",
-      label: canManageOps ? "Client Hub" : "Brand Kits",
-      icon: <Building2 className="w-4 h-4" />,
-    },
-    {
-      key: "calendar",
-      label: "Posting Calendar",
-      icon: <CalendarDays className="w-4 h-4" />,
-    },
+    ...(user.role === "owner" ||
+    user.role === "admin" ||
+    user.role === "manager" ||
+    user.email.toLowerCase().includes("rajkumar") ||
+    user.email.toLowerCase().includes("gopinath")
+      ? [
+          {
+            key: "clients" as const,
+            label: "Client Hub",
+            icon: <Building2 className="w-4 h-4" />,
+          },
+        ]
+      : []),
+    ...(user.role !== "cameraman" && user.role !== "editor"
+      ? [
+          {
+            key: "calendar" as const,
+            label: "Posting Calendar",
+            icon: <CalendarDays className="w-4 h-4" />,
+          },
+        ]
+      : []),
     ...(canManageStaff
       ? [
           {
