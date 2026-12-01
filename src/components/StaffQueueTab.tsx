@@ -163,15 +163,65 @@ export default function StaffQueueTab({
         (v.raw_link && !v.raw_link.startsWith("http")))
   );
 
-  // Trigger popup alert for Rahul when new raw footage arrives from Pandeeswaran
+  // Trigger popup alert + Ting! sound for Rahul when new raw footage arrives from Pandeeswaran
   useEffect(() => {
     if (isEditor && shootDoneAlertVideos.length > 0) {
       const nextShoot = shootDoneAlertVideos.find((v) => !dismissedShootIds.includes(v.id));
       if (nextShoot && (!activeShootAlert || activeShootAlert.id !== nextShoot.id)) {
         setActiveShootAlert(nextShoot);
+        try {
+          const ctx = new (window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext)();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(880, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(1318.5, ctx.currentTime + 0.12);
+          gain.gain.setValueAtTime(0.25, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.45);
+        } catch {
+          // Ignore audio autoplay restrictions
+        }
+        if (typeof Notification !== "undefined" && Notification.permission === "granted") {
+          new Notification("🎬 New Raw Footage Ready!", {
+            body: `${nextShoot.title} (${nextShoot.client_name}) is ready for editing.`,
+          });
+        }
       }
     }
   }, [isEditor, shootDoneAlertVideos, dismissedShootIds, activeShootAlert]);
+
+  // Trigger Ting! sound + browser notification for Publishers when a video is Client Approved
+  const lastApprovedCountRef = React.useRef(0);
+  useEffect(() => {
+    if (isPublisher && clientApprovedVideos.length > lastApprovedCountRef.current) {
+      try {
+        const ctx = new (window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(987.77, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(1480, ctx.currentTime + 0.15);
+        gain.gain.setValueAtTime(0.25, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.45);
+      } catch {
+        // Ignore audio autoplay restrictions
+      }
+      if (typeof Notification !== "undefined" && Notification.permission === "granted") {
+        new Notification("✅ Video Approved by Client!", {
+          body: `${clientApprovedVideos[0]?.title || "A video"} is ready to post live!`,
+        });
+      }
+    }
+    lastApprovedCountRef.current = clientApprovedVideos.length;
+  }, [isPublisher, clientApprovedVideos]);
 
   function handleShootAndRawDone(video: VideoItem) {
     const nowStr = new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" });
