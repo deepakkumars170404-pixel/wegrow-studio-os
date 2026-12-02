@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { STAGE_MAP, VIDEO_STAGES } from "@/lib/constants";
+import { STAGE_MAP } from "@/lib/constants";
 import type { VideoItem } from "@/types/portal";
 
 interface CalendarTabProps {
@@ -55,22 +55,6 @@ export default function CalendarTab({ videos, onOpenVideo }: CalendarTabProps) {
             <ChevronRight className="w-4 h-4" />
           </button>
         </div>
-      </div>
-
-      {/* Stage Color Legend */}
-      <div className="flex flex-wrap items-center gap-2 pt-1 pb-2 border-b border-slate-100">
-        <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mr-1">
-          Stage Colors:
-        </span>
-        {VIDEO_STAGES.map((st) => (
-          <span
-            key={st.key}
-            className={`inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${st.badgeClass}`}
-          >
-            <span className={`w-2 h-2 rounded-full ${st.dotClass}`} />
-            {st.label}
-          </span>
-        ))}
       </div>
 
       <div className="grid grid-cols-7 gap-2 text-center text-[11px] font-bold text-slate-500 uppercase tracking-wider">
