@@ -83,7 +83,9 @@ export default function StaffQueueTab({
   const isAiCreator = user.role === "ai_content_creator";
   const isPublisher =
     user.email.toLowerCase().includes("mareeswaran") ||
-    user.email.toLowerCase().includes("millar");
+    user.email.toLowerCase().includes("millar") ||
+    user.email.toLowerCase().includes("nagameena") ||
+    user.email.toLowerCase().includes("prabhakaran");
   const isSkillCampusLead = user.email.toLowerCase().includes("rajkumar");
   const isJobzLead = user.email.toLowerCase().includes("gopinath");
   const isLeadOrManager =

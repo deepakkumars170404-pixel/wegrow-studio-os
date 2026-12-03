@@ -341,6 +341,30 @@ async function initSchemaAndSeed(db: Client): Promise<void> {
     });
   }
 
+  // Ensure Nagameena (Social Media Publisher) exists
+  const nagameenaRes = await db.execute({
+    sql: "SELECT id FROM users WHERE lower(email) = ?",
+    args: ["nagameena@wegrow.in"],
+  });
+  if (nagameenaRes.rows.length === 0) {
+    await db.execute({
+      sql: "INSERT INTO users (name, email, password_hash, role, avatar_color, org_id) VALUES (?, ?, ?, ?, ?, ?)",
+      args: ["Nagameena", "nagameena@wegrow.in", hashPassword("wegrow123"), "content_writer", "#ec4899", 1],
+    });
+  }
+
+  // Ensure Prabhakaran (Social Media Publisher) exists
+  const prabhakaranRes = await db.execute({
+    sql: "SELECT id FROM users WHERE lower(email) = ?",
+    args: ["prabhakaran@wegrow.in"],
+  });
+  if (prabhakaranRes.rows.length === 0) {
+    await db.execute({
+      sql: "INSERT INTO users (name, email, password_hash, role, avatar_color, org_id) VALUES (?, ?, ?, ?, ?, ?)",
+      args: ["Prabhakaran", "prabhakaran@wegrow.in", hashPassword("wegrow123"), "content_writer", "#f97316", 1],
+    });
+  }
+
   const userCountRes = await db.execute("SELECT COUNT(*) as count FROM users");
   const userCount = Number(userCountRes.rows[0]?.count ?? 0);
   if (userCount === 0) {

@@ -130,7 +130,7 @@ export const ROLE_META: Record<
 
 export const CONTENT_TYPES = ["Reel", "YouTube", "Ad Creative", "Shorts", "Story"] as const;
 
-export const WEGROW_TEAMS = ["BSchool", "SkillCampus", "Jobz"] as const;
+export const WEGROW_TEAMS = ["BSchool", "SkillCampus", "Jobz", "Creators", "Client"] as const;
 export type WegrowTeam = (typeof WEGROW_TEAMS)[number];
 
 export const TEAM_META: Record<
@@ -157,6 +157,20 @@ export const TEAM_META: Record<
     iconLabel: "💼 Jobz",
     leadName: "Gopinath",
     leadRole: "Content Writer",
+  },
+  Creators: {
+    label: "Creators",
+    badgeClass: "bg-amber-50 text-amber-700 border-amber-200",
+    iconLabel: "✨ Creators",
+    leadName: "Rajavalli",
+    leadRole: "Manager",
+  },
+  Client: {
+    label: "Client",
+    badgeClass: "bg-rose-50 text-rose-700 border-rose-200",
+    iconLabel: "🤝 Client",
+    leadName: "Rajavalli",
+    leadRole: "Manager",
   },
 };
 

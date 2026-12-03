@@ -206,7 +206,9 @@ export default function PortalApp() {
             key: "my_queue" as const,
             label:
               user.email.toLowerCase().includes("mareeswaran") ||
-              user.email.toLowerCase().includes("millar")
+              user.email.toLowerCase().includes("millar") ||
+              user.email.toLowerCase().includes("nagameena") ||
+              user.email.toLowerCase().includes("prabhakaran")
                 ? "Publishing & Live Queue"
                 : user.email.toLowerCase().includes("rajkumar")
                 ? "SkillCampus Pipeline"

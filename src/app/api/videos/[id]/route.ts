@@ -33,7 +33,9 @@ export async function PATCH(
 
   const isPublisher =
     user.email.toLowerCase().includes("mareeswaran") ||
-    user.email.toLowerCase().includes("millar");
+    user.email.toLowerCase().includes("millar") ||
+    user.email.toLowerCase().includes("nagameena") ||
+    user.email.toLowerCase().includes("prabhakaran");
 
   if (!isManagerOrAbove && !isAssigned && !isPublisher) {
     return NextResponse.json(
