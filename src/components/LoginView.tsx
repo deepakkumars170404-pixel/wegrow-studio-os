@@ -10,6 +10,7 @@ interface LoginViewProps {
 
 const QUICK_ACCOUNTS = [
   { label: "Thavabalan (Owner)", email: "thavabalan@wegrow.in", role: "Owner" },
+  { label: "Lakshmipriya GM (Owner)", email: "lakshmipriya@wegrow.in", role: "Owner" },
   { label: "Rajavalli (BSchool)", email: "rajavalli@wegrow.in", role: "BSchool Lead" },
   { label: "Rajkumar (SkillCampus)", email: "rajkumar@wegrow.in", role: "SkillCampus Lead" },
   { label: "Gopinath (Jobz)", email: "gopinath@wegrow.in", role: "Jobz Lead" },

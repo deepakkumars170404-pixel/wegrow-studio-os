@@ -365,6 +365,18 @@ async function initSchemaAndSeed(db: Client): Promise<void> {
     });
   }
 
+  // Ensure Lakshmipriya GM (Owner) exists
+  const lakshmiRes = await db.execute({
+    sql: "SELECT id FROM users WHERE lower(email) = ?",
+    args: ["lakshmipriya@wegrow.in"],
+  });
+  if (lakshmiRes.rows.length === 0) {
+    await db.execute({
+      sql: "INSERT INTO users (name, email, password_hash, role, avatar_color, org_id) VALUES (?, ?, ?, ?, ?, ?)",
+      args: ["Lakshmipriya GM", "lakshmipriya@wegrow.in", hashPassword("wegrow123"), "owner", "#7c3aed", 1],
+    });
+  }
+
   const userCountRes = await db.execute("SELECT COUNT(*) as count FROM users");
   const userCount = Number(userCountRes.rows[0]?.count ?? 0);
   if (userCount === 0) {
