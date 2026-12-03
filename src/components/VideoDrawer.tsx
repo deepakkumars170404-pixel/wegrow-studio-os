@@ -47,6 +47,8 @@ export default function VideoDrawer({
   const [postingDate, setPostingDate] = useState("");
   const [rawLink, setRawLink] = useState("");
   const [finalLink, setFinalLink] = useState("");
+  const [finalLinkNoBgm, setFinalLinkNoBgm] = useState("");
+  const [publisherName, setPublisherName] = useState("");
   const [liveUrl, setLiveUrl] = useState("");
   const [notes, setNotes] = useState("");
   const [saving, setSaving] = useState(false);
@@ -124,6 +126,9 @@ export default function VideoDrawer({
         setPostingDate(video.posting_date || "");
         setRawLink(video.raw_link || "");
         setFinalLink(video.final_link || "");
+        setFinalLinkNoBgm(video.final_link_no_bgm || "");
+        const pubMatch = (video.notes || "").match(/\[Publisher:\s*([^\]]+)\]/);
+        setPublisherName(pubMatch ? pubMatch[1].trim() : "");
         setLiveUrl(video.live_url || "");
         setNotes(video.notes || "");
       } else {
@@ -141,6 +146,8 @@ export default function VideoDrawer({
         setPostingDate("");
         setRawLink("");
         setFinalLink("");
+        setFinalLinkNoBgm("");
+        setPublisherName("");
         setLiveUrl("");
         setNotes("");
 
@@ -296,9 +303,14 @@ export default function VideoDrawer({
     try {
       // If raw footage is already set (SSD / SD Card / Drive link) and stage is still "script", advance to "editing" so editor sees it immediately
       const computedStage = (stage === "script" && rawLink && rawLink.trim()) ? "editing" : stage;
-      const computedNotes = (stage === "script" && rawLink && rawLink.trim() && !notes)
+      let computedNotes = (stage === "script" && rawLink && rawLink.trim() && !notes)
         ? `🎬 [Raw Footage Handover]: ${rawLink.trim()} - Ready for editing`
         : notes;
+
+      if (publisherName) {
+        const cleanedNotes = computedNotes.replace(/\[Publisher:\s*[^\]]+\]\s*/g, "").trim();
+        computedNotes = `[Publisher: ${publisherName}]${cleanedNotes ? `\n${cleanedNotes}` : ""}`;
+      }
 
       const payload = {
         client_id: finalClientId,
@@ -314,6 +326,7 @@ export default function VideoDrawer({
         posting_date: postingDate,
         raw_link: rawLink,
         final_link: finalLink,
+        final_link_no_bgm: finalLinkNoBgm,
         live_url: liveUrl,
         notes: computedNotes,
       };
@@ -709,23 +722,43 @@ export default function VideoDrawer({
             </div>
           </div>
 
-          <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">
-              Assigned Cameraman (Shoot)
-            </label>
-            <select
-              disabled={!isManagerOrAbove}
-              value={cameramanId}
-              onChange={(e) => setCameramanId(e.target.value)}
-              className="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white text-slate-900 focus:ring-2 focus:ring-indigo-500 focus:outline-none disabled:bg-slate-100"
-            >
-              <option value="">Unassigned</option>
-              {cameramen.map((cam) => (
-                <option key={cam.id} value={cam.id}>
-                  {cam.name}
-                </option>
-              ))}
-            </select>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-semibold text-slate-700 mb-1">
+                Assigned Cameraman (Shoot)
+              </label>
+              <select
+                disabled={!isManagerOrAbove}
+                value={cameramanId}
+                onChange={(e) => setCameramanId(e.target.value)}
+                className="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white text-slate-900 focus:ring-2 focus:ring-indigo-500 focus:outline-none disabled:bg-slate-100"
+              >
+                <option value="">Unassigned</option>
+                {cameramen.map((cam) => (
+                  <option key={cam.id} value={cam.id}>
+                    {cam.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold text-slate-700 mb-1">
+                Social Media Publisher (Post Live)
+              </label>
+              <select
+                disabled={!isManagerOrAbove}
+                value={publisherName}
+                onChange={(e) => setPublisherName(e.target.value)}
+                className="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white text-slate-900 focus:ring-2 focus:ring-indigo-500 focus:outline-none disabled:bg-slate-100"
+              >
+                <option value="">Any Publisher</option>
+                <option value="Nagameena">Nagameena</option>
+                <option value="Prabhakaran">Prabhakaran</option>
+                <option value="Mareeswaran">Mareeswaran</option>
+                <option value="Millar">Millar</option>
+              </select>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -840,6 +873,31 @@ export default function VideoDrawer({
                 {finalLink && (
                   <a
                     href={finalLink}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="px-3 py-2 rounded-xl border border-slate-300 text-slate-600 hover:bg-slate-50 flex items-center"
+                  >
+                    <ExternalLink className="w-4 h-4" />
+                  </a>
+                )}
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold text-slate-700 mb-1">
+                🎙️ Voice Only / No BGM (YouTube) — Final Cut
+              </label>
+              <div className="flex gap-2">
+                <input
+                  type="url"
+                  value={finalLinkNoBgm}
+                  onChange={(e) => setFinalLinkNoBgm(e.target.value)}
+                  placeholder="https://drive.google.com/... (Clean audio / No BGM)"
+                  className="flex-1 px-3 py-2 text-sm border border-slate-300 rounded-xl text-slate-900 focus:ring-2 focus:ring-teal-500 focus:outline-none"
+                />
+                {finalLinkNoBgm && (
+                  <a
+                    href={finalLinkNoBgm}
                     target="_blank"
                     rel="noreferrer"
                     className="px-3 py-2 rounded-xl border border-slate-300 text-slate-600 hover:bg-slate-50 flex items-center"
