@@ -827,7 +827,7 @@ export default function VideoDrawer({
 
             <div>
               <label className="block text-xs font-semibold text-slate-700 mb-1">
-                Final Edited Cut Link (For Review)
+                🎵 With Music (Reels) — Final Cut
               </label>
               <div className="flex gap-2">
                 <input

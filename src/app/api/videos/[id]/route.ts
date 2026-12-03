@@ -57,16 +57,17 @@ export async function PATCH(
         "posting_date",
         "raw_link",
         "final_link",
+        "final_link_no_bgm",
         "live_url",
         "notes",
       ] as const)
     : isPublisher
     ? (["stage", "live_url", "notes", "posting_date"] as const)
     : user.role === "editor"
-    ? (["stage", "final_link", "notes"] as const)
+    ? (["stage", "final_link", "final_link_no_bgm", "notes"] as const)
     : user.role === "cameraman"
     ? (["stage", "raw_link", "notes"] as const)
-    : (["title", "stage", "raw_link", "final_link", "notes", "live_url"] as const);
+    : (["title", "stage", "raw_link", "final_link", "final_link_no_bgm", "notes", "live_url"] as const);
 
   for (const field of allowedStringFields) {
     if (typeof body[field] === "string") {

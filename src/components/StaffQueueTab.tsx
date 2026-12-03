@@ -61,6 +61,7 @@ export default function StaffQueueTab({
     existingNotes?: string;
   } | null>(null);
   const [linkInput, setLinkInput] = useState("");
+  const [noBgmLinkInput, setNoBgmLinkInput] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
   // Revision popup alert state for Rahul (editor)
@@ -259,6 +260,7 @@ export default function StaffQueueTab({
       const payload: Record<string, string> = {};
       if (promptVideo.action === "submit_cut") {
         payload.final_link = linkInput.trim();
+        payload.final_link_no_bgm = noBgmLinkInput.trim();
         payload.stage = "internal_review";
         if (promptVideo.isRevision) {
           const nowStr = new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" });
@@ -699,7 +701,19 @@ export default function StaffQueueTab({
                       className="font-semibold text-indigo-600 hover:text-indigo-800 flex items-center gap-1 hover:underline"
                     >
                       <ExternalLink className="w-3.5 h-3.5" />
-                      View Final Cut
+                      🎵 With Music (Reels)
+                    </a>
+                  )}
+
+                  {video.final_link_no_bgm && (
+                    <a
+                      href={video.final_link_no_bgm}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="font-semibold text-teal-600 hover:text-teal-800 flex items-center gap-1 hover:underline"
+                    >
+                      <ExternalLink className="w-3.5 h-3.5" />
+                      🎙️ Voice Only / No BGM (YouTube)
                     </a>
                   )}
 
@@ -806,6 +820,7 @@ export default function StaffQueueTab({
                               existingNotes: video.notes || "",
                             });
                             setLinkInput(video.final_link || "");
+                            setNoBgmLinkInput(video.final_link_no_bgm || "");
                           }}
                           className={`px-3.5 py-1.5 text-xs font-bold text-white rounded-xl flex items-center gap-1.5 shadow-xs cursor-pointer ${
                             video.notes &&
@@ -983,7 +998,7 @@ export default function StaffQueueTab({
               <div>
                 <label className="block text-xs font-semibold text-slate-700 mb-1">
                   {promptVideo.action === "submit_cut"
-                    ? "Google Drive Final Cut Link *"
+                    ? "🎵 With Music (Reels) *"
                     : promptVideo.action === "submit_raw"
                     ? "Raw Footage Drive Link or Storage Location (Optional)"
                     : promptVideo.action === "submit_live"
@@ -1034,18 +1049,35 @@ export default function StaffQueueTab({
                     </div>
                   </div>
                 ) : (
-                  <input
-                    type="url"
-                    required
-                    value={linkInput}
-                    onChange={(e) => setLinkInput(e.target.value)}
-                    placeholder={
-                      promptVideo.action === "submit_live"
-                        ? "https://www.instagram.com/reel/..."
-                        : "https://drive.google.com/..."
-                    }
-                    className="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                  />
+                  <div className="space-y-3">
+                    <input
+                      type="url"
+                      required
+                      value={linkInput}
+                      onChange={(e) => setLinkInput(e.target.value)}
+                      placeholder={
+                        promptVideo.action === "submit_live"
+                          ? "https://www.instagram.com/reel/..."
+                          : "https://drive.google.com/..."
+                      }
+                      className="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    />
+                    {promptVideo.action === "submit_cut" && (
+                      <div>
+                        <label className="block text-xs font-semibold text-slate-700 mb-1">
+                          🎙️ Voice Only / No BGM (YouTube) *
+                        </label>
+                        <input
+                          type="url"
+                          required
+                          value={noBgmLinkInput}
+                          onChange={(e) => setNoBgmLinkInput(e.target.value)}
+                          placeholder="https://drive.google.com/... (Clean audio / No BGM)"
+                          className="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-500"
+                        />
+                      </div>
+                    )}
+                  </div>
                 )}
               </div>
 

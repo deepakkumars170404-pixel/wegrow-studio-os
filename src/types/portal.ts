@@ -46,6 +46,7 @@ export interface VideoItem {
   posting_date: string;
   raw_link: string;
   final_link: string;
+  final_link_no_bgm?: string;
   live_url: string;
   notes: string;
   team: "BSchool" | "SkillCampus" | "Jobz";

@@ -602,14 +602,26 @@ export default function OwnerHubTab({
                           )}
 
                           {video.final_link ? (
-                            <a
-                              href={video.final_link}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="text-indigo-600 hover:text-indigo-800 hover:underline flex items-center gap-1 font-semibold"
-                            >
-                              Final Cut <ExternalLink className="w-3 h-3" />
-                            </a>
+                            <div className="flex flex-col gap-0.5">
+                              <a
+                                href={video.final_link}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="text-indigo-600 hover:text-indigo-800 hover:underline flex items-center gap-1 font-semibold"
+                              >
+                                🎵 With Music (Reels) <ExternalLink className="w-3 h-3" />
+                              </a>
+                              {video.final_link_no_bgm && (
+                                <a
+                                  href={video.final_link_no_bgm}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="text-teal-600 hover:text-teal-800 hover:underline flex items-center gap-1 font-semibold"
+                                >
+                                  🎙️ No BGM (YouTube) <ExternalLink className="w-3 h-3" />
+                                </a>
+                              )}
+                            </div>
                           ) : (
                             <span className="text-slate-300">No Final</span>
                           )}

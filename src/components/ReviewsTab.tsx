@@ -357,15 +357,28 @@ export default function ReviewsTab({
                   </div>
 
                   {video.final_link ? (
-                    <a
-                      href={video.final_link}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="px-3.5 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl flex items-center gap-1.5 shadow-xs transition shrink-0"
-                    >
-                      <ExternalLink className="w-3.5 h-3.5" />
-                      Watch Cut ↗
-                    </a>
+                    <div className="flex items-center gap-2 flex-wrap shrink-0">
+                      <a
+                        href={video.final_link}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="px-3 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl flex items-center gap-1.5 shadow-xs transition shrink-0"
+                      >
+                        <ExternalLink className="w-3.5 h-3.5" />
+                        🎵 With Music (Reels)
+                      </a>
+                      {video.final_link_no_bgm && (
+                        <a
+                          href={video.final_link_no_bgm}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="px-3 py-2 text-xs font-bold text-white bg-teal-600 hover:bg-teal-700 rounded-xl flex items-center gap-1.5 shadow-xs transition shrink-0"
+                        >
+                          <ExternalLink className="w-3.5 h-3.5" />
+                          🎙️ Voice Only / No BGM (YouTube)
+                        </a>
+                      )}
+                    </div>
                   ) : (
                     <button
                       onClick={() => onOpenVideo(video)}

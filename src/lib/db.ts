@@ -135,6 +135,7 @@ async function initSchemaAndSeed(db: Client): Promise<void> {
         posting_date TEXT NOT NULL DEFAULT '',
         raw_link TEXT NOT NULL DEFAULT '',
         final_link TEXT NOT NULL DEFAULT '',
+        final_link_no_bgm TEXT NOT NULL DEFAULT '',
         live_url TEXT NOT NULL DEFAULT '',
         notes TEXT NOT NULL DEFAULT '',
         created_by INTEGER,
@@ -212,6 +213,13 @@ async function initSchemaAndSeed(db: Client): Promise<void> {
   );
   if (!hasTeamCol) {
     await db.execute("ALTER TABLE videos ADD COLUMN team TEXT NOT NULL DEFAULT 'BSchool'");
+  }
+
+  const hasNoBgmCol = videoColsRes.rows.some(
+    (col) => String(col.name) === "final_link_no_bgm"
+  );
+  if (!hasNoBgmCol) {
+    await db.execute("ALTER TABLE videos ADD COLUMN final_link_no_bgm TEXT NOT NULL DEFAULT ''");
   }
 
   // Populate any missing review tokens with random 16-char hex strings

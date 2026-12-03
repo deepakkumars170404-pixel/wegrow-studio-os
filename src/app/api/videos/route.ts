@@ -94,6 +94,7 @@ export async function POST(request: Request) {
     const posting_date = String(body.posting_date || "");
     const raw_link = String(body.raw_link || "").trim();
     const final_link = String(body.final_link || "").trim();
+    const final_link_no_bgm = String(body.final_link_no_bgm || "").trim();
     const live_url = String(body.live_url || "").trim();
     const notes = String(body.notes || "").trim();
 
@@ -112,9 +113,9 @@ export async function POST(request: Request) {
       sql: `INSERT INTO videos (
         client_id, title, content_type, stage, priority,
         assigned_editor_id, assigned_writer_id, assigned_cameraman_id,
-        edit_deadline, posting_date, raw_link, final_link, live_url, notes,
+        edit_deadline, posting_date, raw_link, final_link, final_link_no_bgm, live_url, notes,
         review_token, org_id, team, created_by
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       args: [
         client_id,
         title,
@@ -128,6 +129,7 @@ export async function POST(request: Request) {
         posting_date,
         raw_link,
         final_link,
+        final_link_no_bgm,
         live_url,
         notes,
         reviewToken,
