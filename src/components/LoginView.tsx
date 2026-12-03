@@ -16,7 +16,8 @@ const QUICK_ACCOUNTS = [
   { label: "Pandeeswaran (Cameraman)", email: "pandeeswaran@wegrow.in", role: "Cameraman" },
   { label: "Rahul (Editor)", email: "rahul@wegrow.in", role: "Editor" },
   { label: "Mareeswaran (Publisher)", email: "mareeswaran@wegrow.in", role: "Publisher" },
-  { label: "Millar (Publisher / AI)", email: "millar@wegrow.in", role: "Publisher / AI" },
+  { label: "Nagameena (Publisher)", email: "nagameena@wegrow.in", role: "Social Media Publisher" },
+  { label: "Prabhakaran (Publisher)", email: "prabhakaran@wegrow.in", role: "Social Media Publisher" },
 ];
 
 export default function LoginView({ onSuccess }: LoginViewProps) {
