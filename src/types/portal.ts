@@ -49,7 +49,7 @@ export interface VideoItem {
   final_link_no_bgm?: string;
   live_url: string;
   notes: string;
-  team: "BSchool" | "SkillCampus" | "Jobz" | "Creators" | "Client";
+  team: "BSchool" | "SkillCampus" | "Jobz" | "Creators" | "Client" | "Vallalar Illam";
   review_token?: string;
   deadline_alert_sent?: number;
   created_at: string;
