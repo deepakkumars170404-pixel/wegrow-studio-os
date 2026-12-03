@@ -756,7 +756,6 @@ export default function VideoDrawer({
                 <option value="Nagameena">Nagameena</option>
                 <option value="Prabhakaran">Prabhakaran</option>
                 <option value="Mareeswaran">Mareeswaran</option>
-                <option value="Millar">Millar</option>
               </select>
             </div>
           </div>
