@@ -53,6 +53,7 @@ export default function StaffQueueTab({
 }: StaffQueueTabProps) {
   const [selectedTeam, setSelectedTeam] = useState<"all" | WegrowTeam>("all");
   const [filter, setFilter] = useState<"active" | "all" | "completed">("active");
+  const [editorSort, setEditorSort] = useState<"edit_deadline" | "posting_date">("edit_deadline");
   const [promptVideo, setPromptVideo] = useState<{
     id: number;
     action: "submit_cut" | "submit_raw" | "submit_live" | "request_revision";
@@ -248,11 +249,21 @@ export default function StaffQueueTab({
     }).catch((err) => console.error("Shoot & raw done update error:", err));
   }
 
-  const displayedVideos = teamFilteredVideos.filter((v) => {
-    if (filter === "active") return v.stage !== "posted";
-    if (filter === "completed") return v.stage === "posted";
-    return true;
-  });
+  const displayedVideos = teamFilteredVideos
+    .filter((v) => {
+      if (filter === "active") return v.stage !== "posted";
+      if (filter === "completed") return v.stage === "posted";
+      return true;
+    })
+    .sort((a, b) => {
+      if (!isEditor) return 0;
+      const valA = editorSort === "posting_date" ? a.posting_date : a.edit_deadline;
+      const valB = editorSort === "posting_date" ? b.posting_date : b.edit_deadline;
+      if (!valA && !valB) return 0;
+      if (!valA) return 1;
+      if (!valB) return -1;
+      return valA.localeCompare(valB);
+    });
 
   async function handleLinkSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -371,6 +382,18 @@ export default function StaffQueueTab({
               <Plus className="w-4 h-4" />
               New Video / Script
             </button>
+          )}
+
+          {isEditor && (
+            <select
+              value={editorSort}
+              onChange={(e) => setEditorSort(e.target.value as "edit_deadline" | "posting_date")}
+              className="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer"
+              title="Sort Editing Queue"
+            >
+              <option value="edit_deadline">⏰ Sort: Edit Deadline</option>
+              <option value="posting_date">📅 Sort: Posting Date</option>
+            </select>
           )}
 
           <div className="flex bg-slate-100 p-1 rounded-xl text-xs font-semibold">
