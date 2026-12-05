@@ -25,7 +25,11 @@ export async function PATCH(
     return NextResponse.json({ error: "Video not found." }, { status: 404 });
   }
 
-  const isManagerOrAbove = canManageClientsAndAssign(user.role);
+  const isTeamLead =
+    user.email.toLowerCase().includes("rajkumar") ||
+    user.email.toLowerCase().includes("gopinath") ||
+    user.email.toLowerCase().includes("rajavalli");
+  const isManagerOrAbove = canManageClientsAndAssign(user.role) || isTeamLead;
   const isAssigned =
     Number(existing.assigned_editor_id) === user.id ||
     Number(existing.assigned_writer_id) === user.id ||

@@ -31,8 +31,12 @@ export default function VideoDrawer({
   onSaved,
   onRefreshClients,
 }: VideoDrawerProps) {
+  const isTeamLead =
+    currentUser?.email?.toLowerCase().includes("rajkumar") ||
+    currentUser?.email?.toLowerCase().includes("gopinath") ||
+    currentUser?.email?.toLowerCase().includes("rajavalli");
   const isManagerOrAbove =
-    userRole === "owner" || userRole === "admin" || userRole === "manager";
+    userRole === "owner" || userRole === "admin" || userRole === "manager" || Boolean(isTeamLead);
   const isEditorOrCameraman = userRole === "editor" || userRole === "cameraman";
   const [team, setTeam] = useState<WegrowTeam>("BSchool");
   const [title, setTitle] = useState("");
