@@ -419,7 +419,11 @@ export default function VideoDrawer({
                     await fetch(`/api/videos/${video.id}`, {
                       method: "PATCH",
                       headers: { "Content-Type": "application/json" },
-                      body: JSON.stringify({ stage: "client_approval" }),
+                      body: JSON.stringify({
+                        stage: ["BSchool", "SkillCampus", "Jobz"].includes(video.team || "BSchool")
+                          ? "scheduled"
+                          : "client_approval",
+                      }),
                     });
                     onSaved();
                     onClose();

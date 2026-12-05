@@ -138,7 +138,7 @@ export default function StaffQueueTab({
   const activeTasks = teamFilteredVideos.filter((v) => v.stage !== "posted");
   const completedTasks = teamFilteredVideos.filter((v) => v.stage === "posted");
   const clientApprovedVideos = teamFilteredVideos.filter(
-    (v) => v.stage === "scheduled" && v.notes && v.notes.includes("[Client Approved")
+    (v) => v.stage === "scheduled"
   );
 
   // Videos assigned to Rahul that have changes requested (Internal or Client)
@@ -887,12 +887,21 @@ export default function StaffQueueTab({
                       {video.stage === "internal_review" && (
                         <>
                           <button
-                            onClick={() => onStageChange(video.id, "client_approval")}
+                            onClick={() =>
+                              onStageChange(
+                                video.id,
+                                ["BSchool", "SkillCampus", "Jobz"].includes(video.team || "BSchool")
+                                  ? "scheduled"
+                                  : "client_approval"
+                              )
+                            }
                             className="px-3.5 py-1.5 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl flex items-center gap-1.5 shadow-2xs cursor-pointer transition"
-                            title="Approve cut and advance to Client Approval"
+                            title="Approve cut"
                           >
                             <CheckCircle2 className="w-3.5 h-3.5" />
-                            Internal Approve ➔ Client Review
+                            {["BSchool", "SkillCampus", "Jobz"].includes(video.team || "BSchool")
+                              ? "Internal Approve ➔ Ready to Post"
+                              : "Internal Approve ➔ Client Review"}
                           </button>
                           <button
                             onClick={() => onStageChange(video.id, "scheduled")}

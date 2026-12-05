@@ -467,11 +467,20 @@ export default function ReviewsTab({
 
                       <button
                         type="button"
-                        onClick={() => handleApprove(video, "client_approval")}
+                        onClick={() =>
+                          handleApprove(
+                            video,
+                            ["BSchool", "SkillCampus", "Jobz"].includes(video.team || "BSchool")
+                              ? "scheduled"
+                              : "client_approval"
+                          )
+                        }
                         className="px-4 py-2 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl flex items-center gap-1.5 shadow-xs cursor-pointer transition"
                       >
                         <CheckCircle2 className="w-4 h-4" />
-                        Internal Approve ➔ Client Review
+                        {["BSchool", "SkillCampus", "Jobz"].includes(video.team || "BSchool")
+                          ? "Internal Approve ➔ Ready to Post"
+                          : "Internal Approve ➔ Client Review"}
                       </button>
 
                       <button
