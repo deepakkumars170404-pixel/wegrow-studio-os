@@ -723,7 +723,7 @@ export default function StaffQueueTab({
                       href={video.final_link}
                       target="_blank"
                       rel="noreferrer"
-                      className="font-semibold text-indigo-600 hover:text-indigo-800 flex items-center gap-1 hover:underline"
+                      className="font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 px-3 py-1.5 rounded-xl flex items-center gap-1.5 transition"
                     >
                       <ExternalLink className="w-3.5 h-3.5" />
                       🎵 With Music (Reels)
@@ -735,7 +735,7 @@ export default function StaffQueueTab({
                       href={video.final_link_no_bgm}
                       target="_blank"
                       rel="noreferrer"
-                      className="font-semibold text-teal-600 hover:text-teal-800 flex items-center gap-1 hover:underline"
+                      className="font-bold text-teal-700 bg-teal-50 hover:bg-teal-100 border border-teal-200 px-3 py-1.5 rounded-xl flex items-center gap-1.5 transition"
                     >
                       <ExternalLink className="w-3.5 h-3.5" />
                       🎙️ Voice Only / No BGM (YouTube)
