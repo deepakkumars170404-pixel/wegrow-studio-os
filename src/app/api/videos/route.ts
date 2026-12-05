@@ -17,7 +17,9 @@ export async function GET() {
 
   const isPublisher =
     user.email.toLowerCase().includes("mareeswaran") ||
-    user.email.toLowerCase().includes("millar");
+    user.email.toLowerCase().includes("millar") ||
+    user.email.toLowerCase().includes("nagameena") ||
+    user.email.toLowerCase().includes("prabhakaran");
 
   if (user.role === "editor") {
     // Video editor only sees videos assigned to them AFTER shoot is completed (not 'script')
