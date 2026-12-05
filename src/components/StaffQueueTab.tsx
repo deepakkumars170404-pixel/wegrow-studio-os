@@ -471,13 +471,15 @@ export default function StaffQueueTab({
               selectedTeam === "all" ? "bg-white/20 text-white" : "bg-slate-200 text-slate-700"
             }`}
           >
-            {roleFilteredVideos.length}
+            {roleFilteredVideos.filter((v) => v.stage !== "posted").length}
           </span>
         </button>
 
         {WEGROW_TEAMS.map((t) => {
           const isSelected = selectedTeam === t;
-          const count = roleFilteredVideos.filter((v) => (v.team || "BSchool") === t).length;
+          const count = roleFilteredVideos.filter(
+            (v) => v.stage !== "posted" && (v.team || "BSchool") === t
+          ).length;
           const meta = TEAM_META[t];
           return (
             <button
